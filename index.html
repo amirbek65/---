@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="theme-color" content="#0d0800">
+    <title>Ичан-Кала — Живая История Хивы</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="nav" id="nav">
+        <div class="nav-logo" onclick="showPage('home')">
+            <span class="logo-ar">ﺍﻠﻗﻠﻌﺔ</span>
+            <div class="logo-words">
+                <span class="logo-main">Ичан-Кала</span>
+                <span class="logo-sub">Хива · Узбекистан</span>
+            </div>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a class="nav-link active" onclick="showPage('home')">Главная</a></li>
+            <li><a class="nav-link" onclick="showPage('history')">История</a></li>
+            <li><a class="nav-link" onclick="showPage('monuments')">Памятники</a></li>
+            <li><a class="nav-link" onclick="showPage('game')">Игра</a></li>
+        </ul>
+        <button class="burger" id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+    </nav>
+
+    <div class="mob-overlay" id="mobOverlay" onclick="closeMenu()"></div>
+    <div class="mob-menu" id="mobMenu">
+        <div class="mm-head">
+            <span class="logo-ar" style="font-size:32px;color:#c9a84c">ﺍﻠﻗﻠﻌﺔ</span>
+            <span class="logo-main" style="font-size:22px">Ичан-Кала</span>
+        </div>
+        <a class="mm-link" onclick="showPage('home');closeMenu()">🏠 Главная</a>
+        <a class="mm-link" onclick="showPage('history');closeMenu()">📜 История</a>
+        <a class="mm-link" onclick="showPage('monuments');closeMenu()">🕌 Памятники</a>
+        <a class="mm-link" onclick="showPage('game');closeMenu()">🎮 Игра</a>
+    </div>
+
+    <!-- PAGE: HOME -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <div class="hero-bg"></div>
+            <canvas id="starsC" class="stars-canvas"></canvas>
+            <div class="hero-content">
+                <div class="badge a1">ЮНЕСКО · Всемирное наследие · 1990</div>
+                <h1 class="hero-title a2"><span class="tw">Ичан</span><span class="tg">Кала</span></h1>
+                <p class="hero-tag a3">Живая крепость двух тысячелетий</p>
+                <p class="hero-desc a4">Внутренняя цитадель Хивы — один из самых хорошо сохранившихся средневековых городов Центральной Азии. 60+ архитектурных памятников, 2000 лет истории.</p>
+                <div class="hero-btns a5">
+                    <button class="btn-gold" onclick="showPage('history')">Изучить историю</button>
+                    <button class="btn-ghost" onclick="showPage('game')">Сыграть в игру</button>
+                </div>
+            </div>
+            <div class="scroll-hint">
+                <div class="sh-line"></div><span>Прокрутите</span></div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat"><b class="cnt" data-t="2000">0</b><sup>+</sup><span>лет истории</span></div>
+            <div class="sdiv"></div>
+            <div class="stat"><b class="cnt" data-t="60">0</b><sup>+</sup><span>памятников</span></div>
+            <div class="sdiv"></div>
+            <div class="stat"><b class="cnt" data-t="26">0</b><span>гектаров</span></div>
+            <div class="sdiv"></div>
+            <div class="stat"><b class="cnt" data-t="10">0</b><span>м высота стен</span></div>
+            <div class="sdiv"></div>
+            <div class="stat"><b class="cnt" data-t="400">0</b><sup>+</sup><span>домов</span></div>
+        </div>
+
+        <div class="split reveal">
+            <div class="split-txt">
+                <div class="badge-sm">О крепости</div>
+                <h2 class="sec-h">Что такое<br>Ичан-Кала?</h2>
+                <p>Ичан-Кала в переводе с узбекского означает «внутренняя крепость». Это историческое ядро Хивы, окружённое глинобитными стенами высотой 8–10 метров и общей протяжённостью более 6 км.</p>
+                <p>Здесь находятся 20 мечетей, 20 медресе, 6 минаретов, дворцы, мавзолеи и сотни жилых домов XVII–XIX веков. Ичан-Кала стала первым объектом Узбекистана в списке ЮНЕСКО (1990).</p>
+                <p>В отличие от многих «музейных» городов — здесь до сих пор живут люди, работают ремесленники и торговцы.</p>
+                <button class="btn-link" onclick="showPage('history')">Читать историю →</button>
+            </div>
+            <div class="split-img">
+                <div class="img-frame">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Khiva_at_dusk.jpg/1200px-Khiva_at_dusk.jpg" alt="Ичан-Кала" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700'">
+                    <div class="img-cap">Закат над Ичан-Калой</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cards-sec">
+            <div class="badge-sm center">Главные достопримечательности</div>
+            <h2 class="sec-h center">Жемчужины крепости</h2>
+            <div class="cards-grid">
+                <div class="card reveal" onclick="showPage('monuments')">
+                    <div class="c-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Kalta_Minor_minaret%2C_Khiva.jpg/800px-Kalta_Minor_minaret%2C_Khiva.jpg" alt="Кальта Минор" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1553603227-2358aabe821e?w=400'">
+                        <div
+                            class="c-ov">Подробнее →</div>
+                </div>
+                <div class="c-body"><span class="c-tag">Минарет</span>
+                    <h3>Кальта Минор</h3>
+                    <p>Незавершённый минарет 1851 г. — символ Хивы, облицованный бирюзовой майоликой.</p><span class="c-yr">1851</span></div>
+            </div>
+            <div class="card reveal" onclick="showPage('monuments')">
+                <div class="c-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Juma_mosque_Khiva.jpg/800px-Juma_mosque_Khiva.jpg" alt="Джума-мечеть" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1548013146-72479768bada?w=400'">
+                    <div
+                        class="c-ov">Подробнее →</div>
+            </div>
+            <div class="c-body"><span class="c-tag">Мечеть</span>
+                <h3>Джума-мечеть</h3>
+                <p>212 резных деревянных колонн — ни одна не повторяет другую. Основана в X веке.</p><span class="c-yr">X в.</span></div>
+        </div>
+        <div class="card reveal" onclick="showPage('monuments')">
+            <div class="c-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Pahlavon_Mahmud_Mausoleum%2C_Khiva.jpg/800px-Pahlavon_Mahmud_Mausoleum%2C_Khiva.jpg" alt="Пахлаван Махмуд" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?w=400'">
+                <div
+                    class="c-ov">Подробнее →</div>
+        </div>
+        <div class="c-body"><span class="c-tag">Мавзолей</span>
+            <h3>Пахлаван Махмуд</h3>
+            <p>Мавзолей святого покровителя Хивы с голубым куполом и изразцами XIV–XX вв.</p><span class="c-yr">XIV в.</span></div>
+        </div>
+        <div class="card reveal" onclick="showPage('monuments')">
+            <div class="c-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Islam-Khodzha-Minaret.jpg/800px-Islam-Khodzha-Minaret.jpg" alt="Ислам-Ходжа" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=400'">
+                <div
+                    class="c-ov">Подробнее →</div>
+        </div>
+        <div class="c-body"><span class="c-tag">Минарет</span>
+            <h3>Ислам-Ходжа</h3>
+            <p>Самый высокий минарет Хивы — 57 м. Построен визирем-реформатором в 1908–10 гг.</p><span class="c-yr">1910</span></div>
+        </div>
+        <div class="card reveal" onclick="showPage('monuments')">
+            <div class="c-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Tash_Hauli_palace_Khiva.jpg/800px-Tash_Hauli_palace_Khiva.jpg" alt="Таш-Хаули" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1519955266818-c92bff5f5c80?w=400'">
+                <div
+                    class="c-ov">Подробнее →</div>
+        </div>
+        <div class="c-body"><span class="c-tag">Дворец</span>
+            <h3>Таш-Хаули</h3>
+            <p>163 комнаты, 3 двора — дворец-резиденция Аллакули-хана. 1830–1838 гг.</p><span class="c-yr">1838</span></div>
+        </div>
+        <div class="card reveal" onclick="showPage('monuments')">
+            <div class="c-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Kunya-Ark_citadel%2C_Khiva.jpg/800px-Kunya-Ark_citadel%2C_Khiva.jpg" alt="Куня-Арк" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1540304453527-62f979142a17?w=400'">
+                <div
+                    class="c-ov">Подробнее →</div>
+        </div>
+        <div class="c-body"><span class="c-tag">Крепость</span>
+            <h3>Куня-Арк</h3>
+            <p>Старая цитадель ханов — лучшая панорама всей Ичан-Калы с её башен. 1686 г.</p><span class="c-yr">1686</span></div>
+        </div>
+        </div>
+        </div>
+
+        <div class="gallery-sec">
+            <div class="badge-sm center">Галерея</div>
+            <h2 class="sec-h center">Виды крепости</h2>
+            <div class="gal-grid">
+                <div class="gi tall reveal"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Khiva_-_Ichan_Kala_03.jpg/800px-Khiva_-_Ichan_Kala_03.jpg" alt="Улицы" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1540304453527-62f979142a17?w=400&h=600'"><span>Улицы Ичан-Калы</span></div>
+                <div class="gi reveal"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Khiva_old_town_aerial.jpg/800px-Khiva_old_town_aerial.jpg" alt="Вид сверху" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1553603227-2358aabe821e?w=400'"><span>Вид с высоты</span></div>
+                <div class="gi reveal"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Khiva_gate.jpg/800px-Khiva_gate.jpg" alt="Ворота" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=400'"><span>Ворота Ата-Дарваза</span></div>
+                <div class="gi wide reveal"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Khiva_mosaic_tiles.jpg/1200px-Khiva_mosaic_tiles.jpg" alt="Изразцы" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1565967511849-76a60a516170?w=600'"><span>Традиционные изразцы</span></div>
+                <div class="gi reveal"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Khiva_at_night.jpg/800px-Khiva_at_night.jpg" alt="Ночь" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400'"><span>Ночная Хива</span></div>
+            </div>
+        </div>
+
+        <div class="quote-blk">
+            <div class="qdeco">❝</div>
+            <blockquote>«Ичан-Кала — это не просто исторический памятник, это живой город, каждый камень которого рассказывает о прошлом»</blockquote>
+            <cite>— Комитет Всемирного наследия ЮНЕСКО, 1990</cite>
+        </div>
+
+        <footer class="footer">
+            <div class="fi">
+                <div class="fb"><span class="logo-ar">ﺍﻠﻗﻠﻌﺔ</span><span class="logo-main">Ичан-Кала</span></div>
+                <nav class="fn"><a onclick="showPage('home')">Главная</a><a onclick="showPage('history')">История</a><a onclick="showPage('monuments')">Памятники</a><a onclick="showPage('game')">Игра</a></nav>
+                <p class="fc">© 2024 Ичан-Кала. Данные: ЮНЕСКО, Wikipedia, Государственный музей Хивы.</p>
+            </div>
+        </footer>
+    </section>
+
+    <!-- PAGE: ИСТОРИЯ -->
+    <section id="history" class="page">
+        <div class="ph hist-ph">
+            <div class="ph-bg hbg"></div>
+            <div class="ph-c">
+                <div class="badge a1">2000+ лет истории</div>
+                <h1 class="hero-title a2">История<br><span class="tg">Хивы</span></h1>
+                <p class="hero-desc a3">От древних хорезмийцев до включения в список ЮНЕСКО</p>
+            </div>
+            <div class="era-nav">
+                <button class="era active" data-era="all">Все</button>
+                <button class="era" data-era="ancient">Древность</button>
+                <button class="era" data-era="medieval">Ср. века</button>
+                <button class="era" data-era="khanate">Ханство</button>
+                <button class="era" data-era="modern">Новое время</button>
+            </div>
+        </div>
+
+        <div class="tl-wrap">
+            <div class="tl-intro reveal">
+                <h2 class="sec-h">Путешествие сквозь века</h2>
+                <p>История Ичан-Калы охватывает более двух тысяч лет — от первых поселений в Хорезмской долине до признания мировым сообществом.</p>
+            </div>
+            <div class="timeline" id="timeline">
+
+                <div class="tli" data-era="ancient">
+                    <div class="tli-dot"></div>
+                    <div class="tli-card reveal">
+                        <div class="tli-yr">VI–IV вв. до н.э.</div>
+                        <h3>Основание Хорезма</h3><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Khorezm_region.jpg/400px-Khorezm_region.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+                        <p>Долина Амударьи стала колыбелью Хорезмской цивилизации. По легенде, Хиву основал Сим — сын Ноя. Здесь зародился зороастризм, а первые укреплённые поселения уже охраняли плодородные оазисы от кочевников пустыни.</p><span class="tli-tag">Древность</span></div>
+                </div>
+
+                <div class="tli r" data-era="ancient">
+                    <div class="tli-dot"></div>
+                    <div class="tli-card reveal">
+                        <div class="tli-yr">X век</div>
+                        <h3>Первые письменные упоминания</h3><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Al-Biruni.jpg/300px-Al-Biruni.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+                        <p>Арабский географ Аль-Истахри упоминает Хиву среди важных городов Хорезма. Именно здесь родился великий учёный Аль-Хорезми (780–850), чьё имя дало миру слова «алгоритм» и «алгебра».</p><span class="tli-tag">Древность</span></div>
+                </div>
+
+                <div class="tli" data-era="medieval">
+                    <div class="tli-dot"></div>
+                    <div class="tli-card reveal">
+                        <div class="tli-yr">1220</div>
+                        <h3>Нашествие Чингисхана</h3><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Genghis_Khan_at_early_age.jpg/300px-Genghis_Khan_at_early_age.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+                        <p>Монгольские войска опустошили Центральную Азию. Многие города были уничтожены, но Хива благодаря своему стратегическому значению выжила и постепенно восстановилась.</p><span class="tli-tag">Средние века</span></div>
+                </div>
+
+                <div class="tli r" data-era="medieval">
+                    <div class="tli-dot"></div>
+                    <div class="tli-card reveal">
+                        <div class="tli-yr">XIV век</div>
+                        <h3>Ибн Баттута в Хиве</h3><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/IbnBattuta.jpg/300px-IbnBattuta.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+                        <p>Великий марокканский путешественник описал Хиву как «большой и прекрасный город» с справедливым правителем. Город полнился людьми, торговля процветала.</p><span class="tli-tag">Средние века</span></div>
+                </div>
+
+                <div class="tli" data-era="khanate">
+                    <div class="tli-dot gold"></div>
+                    <div class="tli-card reveal gold-c">
+                        <div class="tli-yr">1598</div>
+                        <h3>Хива — столица Ханства</h3><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Khiva_at_dusk.jpg/600px-Khiva_at_dusk.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+                        <p>После изменения русла Амударьи столица Хорезма переносится в Хиву. Начинается золотой век: город превращается в мощное политическое, торговое и культурное ядро Центральной Азии.</p><span class="tli-tag gold">Золотой век</span></div>
+                </div>
+
+                <div class="tli r" data-era="khanate">
+                    <div class="tli-dot gold"></div>
+                    <div class="tli-card reveal gold-c">
+                        <div class="tli-yr">1686–1842</div>
+                        <h3>Эпоха великого строительства</h3><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Tash_Hauli_palace_Khiva.jpg/600px-Tash_Hauli_palace_Khiva.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+                        <p>Куня-Арк (1686), Таш-Хаули (1830–38), медресе Аллакули-хана (1834). При ханах Аллакули и Мухаммад Рахим II город обретает облик, сохранившийся до наших дней.</p><span class="tli-tag gold">Расцвет</span></div>
+                </div>
+
+                <div class="tli" data-era="khanate">
+                    <div class="tli-dot"></div>
+                    <div class="tli-card reveal">
+                        <div class="tli-yr">1873</div>
+                        <h3>Российский протекторат</h3><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Khiva_1873.jpg/400px-Khiva_1873.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+                        <p>Российская армия взяла Хиву. Хивинское ханство стало российским протекторатом. Торговля рабами была запрещена. Политическая роль города уменьшилась, но архитектурное наследие было сохранено.</p><span class="tli-tag">Переломный момент</span></div>
+                </div>
+
+                <div class="tli r" data-era="modern">
+                    <div class="tli-dot"></div>
+                    <div class="tli-card reveal">
+                        <div class="tli-yr">1968</div>
+                        <h3>Историко-архитектурный заповедник</h3><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Kalta_Minor_minaret%2C_Khiva.jpg/400px-Kalta_Minor_minaret%2C_Khiva.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+                        <p>Советское правительство объявляет Старую Хиву историко-архитектурным заповедником. Начинаются масштабные реставрационные работы, которые помогли сохранить уникальные строения.</p><span class="tli-tag">Новое время</span></div>
+                </div>
+
+                <div class="tli" data-era="modern">
+                    <div class="tli-dot gold"></div>
+                    <div class="tli-card reveal gold-c">
+                        <div class="tli-yr">1990</div>
+                        <h3>ЮНЕСКО: Всемирное наследие</h3><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/UNESCO_logo.svg/400px-UNESCO_logo.svg.png" alt="" loading="lazy" onerror="this.style.display='none'">
+                        <p>Ичан-Кала включена в Список всемирного наследия ЮНЕСКО — первый объект в Узбекистане. Признана «лучшим сохранившимся образцом феодального исламского города в Центральной Азии».</p><span class="tli-tag gold">Мировое признание</span></div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="feat reveal">
+            <div class="feat-txt">
+                <div class="badge-sm">Великий учёный</div>
+                <h2 class="sec-h">Аль-Хорезми —<br>сын Хорезма</h2>
+                <p>Мухаммад ибн Муса аль-Хорезми (780–850) — математик, астроном и географ, чьё имя вошло во все мировые языки. Слово <strong>«алгоритм»</strong> — от латинизации его имени. Слово <strong>«алгебра»</strong> — от его трактата.</p>
+                <p>Аль-Хорезми познакомил западный мир с индийской системой счисления — той самой, которой мы пользуемся сегодня. Без этого не было бы ни компьютеров, ни современной математики.</p>
+                <div class="feat-facts">
+                    <div class="ff"><strong>«Алгоритм»</strong><span>от его имени</span></div>
+                    <div class="ff"><strong>«Алгебра»</strong><span>от его трактата</span></div>
+                    <div class="ff"><strong>0–9</strong><span>он ввёл в Европе</span></div>
+                </div>
+            </div>
+            <div class="feat-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Al-Khwarizmi_portrait.jpg/400px-Al-Khwarizmi_portrait.jpg" alt="Аль-Хорезми" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=500'"></div>
+        </div>
+
+        <div class="walls-sec">
+            <div class="walls-bg"></div>
+            <div class="walls-c reveal">
+                <div class="badge-sm">Фортификация</div>
+                <h2 class="sec-h light">Стены и Ворота</h2>
+                <div class="walls-grid">
+                    <div class="wc">
+                        <div class="wc-n">8–10 м</div>
+                        <h3>Высота стен</h3>
+                        <p>Глинобитные стены при толщине 5–6 метров — почти неприступная крепость</p>
+                    </div>
+                    <div class="wc">
+                        <div class="wc-n">6250 м</div>
+                        <h3>Периметр</h3>
+                        <p>Полный периметр стен с множеством оборонительных башен по всему контуру</p>
+                    </div>
+                    <div class="wc">
+                        <div class="wc-n">4</div>
+                        <h3>Главных ворот</h3>
+                        <p>Ата-Дарваза (запад), Палван (восток), Таш (юг), Бахча (север)</p>
+                    </div>
+                    <div class="wc">
+                        <div class="wc-n">XVIII в.</div>
+                        <h3>Текущий облик</h3>
+                        <p>Стены многократно перестраивались и обрели нынешний вид в XVIII–XIX веках</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="khans-sec">
+            <div class="badge-sm center">Правители</div>
+            <h2 class="sec-h center">Великие ханы Хивы</h2>
+            <div class="khans-row">
+                <div class="khan reveal">
+                    <div class="k-yr">1806–1825</div>
+                    <div class="k-n">Мухаммад Рахим-хан I</div>
+                    <p>Объединил ханство, начал масштабное строительство в Ичан-Кале</p>
+                </div>
+                <div class="khan reveal gc">
+                    <div class="k-yr">1825–1842</div>
+                    <div class="k-n">Аллакули-хан</div>
+                    <p>Строитель Таш-Хаули и медресе. Золотой век архитектуры</p>
+                </div>
+                <div class="khan reveal">
+                    <div class="k-yr">1845–1855</div>
+                    <div class="k-n">Мухаммад Амин-хан</div>
+                    <p>Начал Кальта Минор. Погиб в битве, не завершив минарет</p>
+                </div>
+                <div class="khan reveal">
+                    <div class="k-yr">1864–1910</div>
+                    <div class="k-n">Мухаммад Рахим II (Феруз)</div>
+                    <p>Поэт, меценат, просветитель. Расцвет хивинской культуры</p>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="fi">
+                <div class="fb"><span class="logo-ar">ﺍﻠﻗﻠﻌﺔ</span><span class="logo-main">Ичан-Кала</span></div>
+                <nav class="fn"><a onclick="showPage('home')">Главная</a><a onclick="showPage('history')">История</a><a onclick="showPage('monuments')">Памятники</a><a onclick="showPage('game')">Игра</a></nav>
+                <p class="fc">© 2024 Ичан-Кала.</p>
+            </div>
+        </footer>
+    </section>
+
+    <!-- PAGE: ПАМЯТНИКИ -->
+    <section id="monuments" class="page">
+        <div class="ph mon-ph">
+            <div class="ph-bg mbg"></div>
+            <div class="ph-c">
+                <div class="badge a1">60+ памятников</div>
+                <h1 class="hero-title a2">Архитектура<br><span class="tg">Ичан-Калы</span></h1>
+                <p class="hero-desc a3">Шедевры исламского зодчества VIII–XX веков</p>
+            </div>
+        </div>
+
+        <div class="fbar" id="fbar">
+            <button class="fb active" data-f="all">Все</button>
+            <button class="fb" data-f="minaret">Минареты</button>
+            <button class="fb" data-f="mosque">Мечети</button>
+            <button class="fb" data-f="palace">Дворцы</button>
+            <button class="fb" data-f="madrasa">Медресе</button>
+            <button class="fb" data-f="mausoleum">Мавзолеи</button>
+        </div>
+
+        <div class="mons" id="mons">
+
+            <div class="mon" data-cat="minaret">
+                <div class="mon-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Kalta_Minor_minaret%2C_Khiva.jpg/800px-Kalta_Minor_minaret%2C_Khiva.jpg" alt="Кальта Минор" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1553603227-2358aabe821e?w=600'">
+                    <span
+                        class="m-badge">Минарет</span>
+                </div>
+                <div class="mon-info reveal">
+                    <span class="m-num">01</span>
+                    <h2>Кальта Минор</h2>
+                    <div class="m-meta"><span>📅 1851–1855</span><span>📏 29 м</span><span>👤 Мухаммад Амин-хан</span></div>
+                    <p class="m-lead">Незавершённый минарет — главный символ Хивы. Покрытый бирюзовой майоликой, виден издалека и стал визитной карточкой города.</p>
+                    <p>В 1851 году хан задумал построить 80-метровый минарет — самый высокий в Центральной Азии. Диаметр основания (14,2 м) соответствует грандиозному замыслу. Но в 1855 году Мухаммад Амин-хан погиб в битве с Кокандом, и строительство остановили
+                        на отметке 29 метров.</p>
+                    <div class="m-facts">
+                        <div class="mf"><b>29 м</b><span>текущая высота</span></div>
+                        <div class="mf"><b>80 м</b><span>планировалось</span></div>
+                        <div class="mf"><b>14,2 м</b><span>диаметр основания</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mon rev" data-cat="mosque">
+                <div class="mon-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Juma_mosque_Khiva.jpg/800px-Juma_mosque_Khiva.jpg" alt="Джума-мечеть" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1548013146-72479768bada?w=600'">
+                    <span
+                        class="m-badge mosque">Мечеть</span>
+                </div>
+                <div class="mon-info reveal">
+                    <span class="m-num">02</span>
+                    <h2>Джума-мечеть</h2>
+                    <div class="m-meta"><span>📅 X в. (перестр. 1788–89)</span><span>📐 55×46 м</span></div>
+                    <p class="m-lead">Крупнейшая мечеть Ичан-Калы с 212 резными деревянными колоннами — ни одна не повторяет другую. Гипостильный зал — редкий тип исламской архитектуры.</p>
+                    <p>Мечеть основана в X веке, нынешний вид получила в 1788–89 гг. Некоторые колонны значительно старше — они перенесены из построек VI–VIII веков, что делает их самыми древними деревянными изделиями в регионе. По пятницам мечеть до сих
+                        пор используется для молитвы.</p>
+                    <div class="m-facts">
+                        <div class="mf"><b>212</b><span>деревянных колонн</span></div>
+                        <div class="mf"><b>X век</b><span>основана</span></div>
+                        <div class="mf"><b>32,5 м</b><span>минарет</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mon" data-cat="mausoleum">
+                <div class="mon-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Pahlavon_Mahmud_Mausoleum%2C_Khiva.jpg/800px-Pahlavon_Mahmud_Mausoleum%2C_Khiva.jpg" alt="Пахлаван Махмуд" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?w=600'">
+                    <span
+                        class="m-badge mausoleum">Мавзолей</span>
+                </div>
+                <div class="mon-info reveal">
+                    <span class="m-num">03</span>
+                    <h2>Мавзолей Пахлавана Махмуда</h2>
+                    <div class="m-meta"><span>📅 XVIII–XX вв.</span><span>🏆 Святыня Хивы</span></div>
+                    <p class="m-lead">Мавзолей небесного покровителя Хивы — поэта, философа и непобедимого борца Пахлавана Махмуда (1247–1326). Голубой купол и майоликовые панно — одни из красивейших в регионе.</p>
+                    <p>Пахлаван Махмуд почитается суфийским святым. По преданию, был непобедим в кулачном бою, но никогда не принимал наград — отдавал их беднякам. Его стихи актуальны до сих пор. Многие хивинские ханы похоронены в этом мавзолее.</p>
+                    <div class="m-facts">
+                        <div class="mf"><b>1247</b><span>год рождения</span></div>
+                        <div class="mf"><b>Голубой</b><span>купол</span></div>
+                        <div class="mf"><b>Святыня</b><span>поклонения</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mon rev" data-cat="minaret">
+                <div class="mon-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Islam-Khodzha-Minaret.jpg/800px-Islam-Khodzha-Minaret.jpg" alt="Ислам-Ходжа" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600'">
+                    <span
+                        class="m-badge">Минарет</span>
+                </div>
+                <div class="mon-info reveal">
+                    <span class="m-num">04</span>
+                    <h2>Минарет Ислам-Ходжи</h2>
+                    <div class="m-meta"><span>📅 1908–1910</span><span>📏 57 м</span><span>👤 Ислам-Ходжа (визирь)</span></div>
+                    <p class="m-lead">Самый высокий минарет Хивы (57 м). Построен главным визирем Ислам-Ходжой — реформатором, открывавшим новые школы и больницы.</p>
+                    <p>Судьба визиря трагична: в 1913 году он был убит консерваторами, противившимися реформам. Но его минарет остался как памятник человеку, стремившемуся изменить Хиву к лучшему. Примыкающее медресе сегодня работает как музей.</p>
+                    <div class="m-facts">
+                        <div class="mf"><b>57 м</b><span>высота</span></div>
+                        <div class="mf"><b>1910</b><span>год постройки</span></div>
+                        <div class="mf"><b>Высочайший</b><span>в Хиве</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mon" data-cat="palace">
+                <div class="mon-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Tash_Hauli_palace_Khiva.jpg/800px-Tash_Hauli_palace_Khiva.jpg" alt="Таш-Хаули" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1519955266818-c92bff5f5c80?w=600'">
+                    <span
+                        class="m-badge palace">Дворец</span>
+                </div>
+                <div class="mon-info reveal">
+                    <span class="m-num">05</span>
+                    <h2>Дворец Таш-Хаули</h2>
+                    <div class="m-meta"><span>📅 1830–1838</span><span>🏠 163 комнаты</span><span>👤 Аллакули-хан</span></div>
+                    <p class="m-lead">«Каменный двор» — официальная резиденция Аллакули-хана. 163 комнаты, 3 двора и поразительные майоликовые ансамбли делают его одним из самых богато украшенных дворцов Центральной Азии.</p>
+                    <p>Строительство длилось 8 лет. По легенде, хан казнил первого архитектора за несоблюдение сроков. Сегодня здесь музей с коллекцией предметов ханского быта.</p>
+                    <div class="m-facts">
+                        <div class="mf"><b>163</b><span>комнаты</span></div>
+                        <div class="mf"><b>3</b><span>главных двора</span></div>
+                        <div class="mf"><b>8 лет</b><span>строительство</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mon rev" data-cat="palace">
+                <div class="mon-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Kunya-Ark_citadel%2C_Khiva.jpg/800px-Kunya-Ark_citadel%2C_Khiva.jpg" alt="Куня-Арк" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1540304453527-62f979142a17?w=600'">
+                    <span
+                        class="m-badge palace">Крепость</span>
+                </div>
+                <div class="mon-info reveal">
+                    <span class="m-num">06</span>
+                    <h2>Куня-Арк</h2>
+                    <div class="m-meta"><span>📅 1686</span><span>🔭 Панорама города</span></div>
+                    <p class="m-lead">Старая цитадель — дворец-крепость хивинских ханов до постройки Таш-Хаули. С башен открывается лучшая панорама всей Ичан-Калы.</p>
+                    <p>Куня-Арк — это мини-город внутри города: тронный зал, арсенал, монетный двор, мечеть, гарем. Именно здесь принимали иностранных послов и решались судьбы ханства.</p>
+                    <div class="m-facts">
+                        <div class="mf"><b>1686</b><span>год постройки</span></div>
+                        <div class="mf"><b>Панорама</b><span>лучший вид</span></div>
+                        <div class="mf"><b>Мини-город</b><span>в крепости</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mon" data-cat="madrasa">
+                <div class="mon-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Muhammad_Amin_Khan_Madrasah_Khiva.jpg/800px-Muhammad_Amin_Khan_Madrasah_Khiva.jpg" alt="Медресе" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600'">
+                    <span
+                        class="m-badge madrasa">Медресе</span>
+                </div>
+                <div class="mon-info reveal">
+                    <span class="m-num">07</span>
+                    <h2>Медресе Мухаммад Амин-хана</h2>
+                    <div class="m-meta"><span>📅 1845–1855</span><span>🏫 260 келий</span><span>🏨 Сейчас отель</span></div>
+                    <p class="m-lead">Крупнейшее медресе Хивы. Расположено рядом с Кальта Минор — вместе они создают один из самых фотографируемых видов в Центральной Азии.</p>
+                    <p>Сегодня медресе превращено в boutique-отель: туристы могут ночевать прямо в исторических кельях — один из лучших способов ощутить атмосферу старой Хивы.</p>
+                    <div class="m-facts">
+                        <div class="mf"><b>260</b><span>келий</span></div>
+                        <div class="mf"><b>Крупнейшее</b><span>в Хиве</span></div>
+                        <div class="mf"><b>Отель</b><span>сегодня</span></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="arch-sec">
+            <div class="badge-sm center">Мастерство зодчих</div>
+            <h2 class="sec-h center">Секреты хорезмских мастеров</h2>
+            <div class="arch-grid">
+                <div class="ac reveal">
+                    <div class="ac-i">🎨</div>
+                    <h3>Майолика</h3>
+                    <p>Лазурные и бирюзовые изразцы — визитная карточка Хивы. Геометрические орнаменты, нанесённые вручную, никогда не выцветают.</p>
+                </div>
+                <div class="ac reveal">
+                    <div class="ac-i">🌲</div>
+                    <h3>Деревянная резьба</h3>
+                    <p>Колонны Джума-мечети и двери дворцов — вершина хорезмской резьбы по дереву. Традиция передаётся с VIII века.</p>
+                </div>
+                <div class="ac reveal">
+                    <div class="ac-i">⬡</div>
+                    <h3>Геометрия гирихов</h3>
+                    <p>Запрет на изображение людей дал толчок к развитию сложнейших геометрических орнаментов — гирихов с математической точностью.</p>
+                </div>
+                <div class="ac reveal">
+                    <div class="ac-i">🏗️</div>
+                    <h3>Купола</h3>
+                    <p>Мастера Хивы разработали уникальные конструкции куполов — секрет перекрытия больших пролётов без массивных опор.</p>
+                </div>
+                <div class="ac reveal">
+                    <div class="ac-i">🌸</div>
+                    <h3>Ганчевая лепнина</h3>
+                    <p>Тончайшая лепнина из ганча (гипс + известь). Цветочные узоры создавали атмосферу садового рая внутри.</p>
+                </div>
+                <div class="ac reveal">
+                    <div class="ac-i">🔆</div>
+                    <h3>Язык цвета</h3>
+                    <p>Голубой — небо и вечность. Золотой — свет. Белый — чистота. Каждый цвет несёт сакральный смысл.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="fi">
+                <div class="fb"><span class="logo-ar">ﺍﻠﻗﻠﻌﺔ</span><span class="logo-main">Ичан-Кала</span></div>
+                <nav class="fn"><a onclick="showPage('home')">Главная</a><a onclick="showPage('history')">История</a><a onclick="showPage('monuments')">Памятники</a><a onclick="showPage('game')">Игра</a></nav>
+                <p class="fc">© 2024 Ичан-Кала.</p>
+            </div>
+        </footer>
+    </section>
+
+    <!-- PAGE: ИГРА -->
+    <section id="game" class="page">
+        <div class="ph game-ph">
+            <div class="ph-bg gbg"></div>
+            <canvas id="gameC" class="gc-bg"></canvas>
+            <div class="ph-c">
+                <div class="badge a1">Интерактив</div>
+                <h1 class="hero-title a2">Игра<br><span class="tg">«Знаток»</span></h1>
+                <p class="hero-desc a3">Проверь знания об Ичан-Кале!</p>
+            </div>
+        </div>
+
+        <div class="game-wrap">
+            <div class="gtabs">
+                <button class="gt active" data-g="quiz">🏛 Викторина</button>
+                <button class="gt" data-g="match">🔗 Сопоставление</button>
+                <button class="gt" data-g="tline">📅 Хронология</button>
+            </div>
+
+            <div class="gp active" id="quizGame">
+                <div class="qbox">
+                    <div class="qhead">
+                        <span>Очки: <b id="qScore">0</b></span>
+                        <div class="qbar">
+                            <div class="qfill" id="qFill"></div>
+                        </div>
+                        <span><b id="qCur">1</b>/10</span>
+                    </div>
+                    <div class="qcard" id="qCard">
+                        <p class="qtxt" id="qTxt">Загрузка...</p>
+                        <div class="qiw" id="qImg"></div>
+                        <div class="qopts" id="qOpts"></div>
+                        <div class="qfb" id="qFb"></div>
+                    </div>
+                    <div class="qres" id="qRes" style="display:none">
+                        <div id="rStars" style="font-size:36px;margin-bottom:12px"></div>
+                        <h2 id="rTitle"></h2>
+                        <p id="rText"></p>
+                        <div class="rscore" id="rScore"></div>
+                        <button class="btn-gold" onclick="restartQuiz()">Играть снова</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gp" id="matchGame">
+                <div class="mbox">
+                    <h2 class="gh">Сопоставьте памятник с датой постройки</h2>
+                    <p class="gp-txt">Нажмите на памятник, затем на соответствующую дату</p>
+                    <div class="msc">Правильных: <b id="mScore">0</b>/6</div>
+                    <div class="mbd" id="mBd"></div>
+                    <p class="mres" id="mRes"></p>
+                    <button class="btn-gold" style="margin-top:16px" onclick="restartMatch()">Заново</button>
+                </div>
+            </div>
+
+            <div class="gp" id="tlineGame">
+                <div class="tlbox">
+                    <h2 class="gh">Расставьте события в хронологическом порядке</h2>
+                    <p class="gp-txt">Перетащите карточки — от древних к современным</p>
+                    <div class="tlsc">Попыток: <b id="tlAtt">0</b> | Верно: <b id="tlCor">0</b></div>
+                    <div class="tll" id="tlList"></div>
+                    <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;justify-content:center">
+                        <button class="btn-ghost" onclick="checkTl()">Проверить</button>
+                        <button class="btn-gold" onclick="restartTl()">Заново</button>
+                    </div>
+                    <p class="tlfb" id="tlFb"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="lb-sec">
+            <div class="badge-sm center">🏆 Рекорды</div>
+            <h2 class="sec-h center">Лучшие результаты</h2>
+            <div class="lb-list" id="lbList">
+                <div class="lbr"><span>🥇</span><span class="lbn">Аббас</span><span class="lbp">10/10</span></div>
+                <div class="lbr"><span>🥈</span><span class="lbn">Малика</span><span class="lbp">9/10</span></div>
+                <div class="lbr"><span>🥉</span><span class="lbn">Жавлон</span><span class="lbp">8/10</span></div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="fi">
+                <div class="fb"><span class="logo-ar">ﺍﻠﻗﻠﻌﺔ</span><span class="logo-main">Ичан-Кала</span></div>
+                <nav class="fn"><a onclick="showPage('home')">Главная</a><a onclick="showPage('history')">История</a><a onclick="showPage('monuments')">Памятники</a><a onclick="showPage('game')">Игра</a></nav>
+                <p class="fc">© 2024 Ичан-Кала.</p>
+            </div>
+        </footer>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
